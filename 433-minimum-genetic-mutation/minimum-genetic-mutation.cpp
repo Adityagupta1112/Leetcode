@@ -1,40 +1,39 @@
 class Solution {
 public:
-    vector<char>choices={'A','C','G','T'};
-    queue<string>q;
-    unordered_set<string>visited;
-    unordered_set<string>s;
-    void solve(string &curr,queue<string>&q,vector<string>&bank){
+    vector<char>vec={'A','C','G','T'};
+    unordered_set<string>st;
+    unordered_set<string>bk;
+    void helper(string &startGene,string endGene,queue<string>&q){
         for(int i=0;i<8;i++){
-            char change=curr[i];
+            char ch=startGene[i];
             for(int j=0;j<4;j++){
-                curr[i]=choices[j];
-                if(s.count(curr) && !visited.count(curr)){
-                    q.push(curr);
-                    visited.insert(curr);
+                startGene[i]=vec[j];
+                if(bk.count(startGene) && !st.count(startGene)){
+                    st.insert(startGene);
+                    q.push(startGene);
                 }
             }
-            curr[i]=change;
+            startGene[i]=ch;
         }
     }
     int minMutation(string startGene, string endGene, vector<string>& bank) {
-        
         for(auto & str:bank){
-            s.insert(str);
+            bk.insert(str);
         }
+        queue<string>q;
         q.push(startGene);
-        int total_step=0;
+        int count=0;
         while(!q.empty()){
-            int n=q.size();
-            for(int i=0;i<n;i++){
-                string curr=q.front();
+            int sz=q.size();
+            for(int i=0;i<sz;i++){
+                string str=q.front();
                 q.pop();
-                if(curr==endGene){
-                    return total_step;
+                if(str==endGene){
+                    return count;
                 }
-                solve(curr,q,bank);
+                helper(str,endGene,q);
             }
-            total_step++;
+            count++;
         }
         return -1;
     }
