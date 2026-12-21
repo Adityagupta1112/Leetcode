@@ -1,20 +1,19 @@
 class Solution {
 public:
-    int solve(int idx,int n,vector<int>&nums,vector<int>&dp){
-        if(idx>=n){
+    int helper(int idx,vector<int>nums,vector<int>&dp){
+        if(idx>=nums.size()){
             return 0;
         }
         if(dp[idx]!=-1){
             return dp[idx];
         }
-        int take=nums[idx]+solve(idx+2,n,nums,dp);
-        int skip=solve(idx+1,n,nums,dp);
-        int ans=max(take,skip);
-        return dp[idx]=ans;
+        int take=helper(idx+2,nums,dp)+nums[idx];
+        int skip=helper(idx+1,nums,dp);
+        return dp[idx]=max(take,skip);
     }
     int rob(vector<int>& nums) {
         int n=nums.size();
         vector<int>dp(n,-1);
-        return solve(0,n,nums,dp);
+        return helper(0,nums,dp);
     }
 };
