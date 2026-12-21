@@ -4,7 +4,7 @@ public:
         unordered_set<char>st;
         int maxLength=0;
         queue<char>q;
-        for(char ch:s){
+        for(char &ch:s){
             if(st.count(ch)){
                 while(q.front()!=ch){
                     st.erase(q.front());
