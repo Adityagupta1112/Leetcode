@@ -2,13 +2,12 @@ class Solution {
 public:
     string longestPalindrome(string s) {
         int n=s.size();
-        vector<vector<int>>dp(n,vector<int>(n,-1));
-
+        vector<vector<int>>dp(n,vector<int>(n,0));
+        int stidx=0;
+        int maxLength=1;
         for(int i=0;i<n;i++){
             dp[i][i]=1;
         }
-        int maxLength=1;
-        int stIdx=0;
         for(int len=2;len<=n;len++){
             for(int i=0;i<n;i++){
                 int j=i+len-1;
@@ -16,7 +15,7 @@ public:
                     continue;
                 }
                 if(i+1==j){
-                    dp[i][j]=(s[i]!=s[j])?0:1;
+                    dp[i][j]=s[i]==s[j]?1:0;
                 }
                 else{
                     if(s[i]==s[j]){
@@ -26,12 +25,12 @@ public:
                         dp[i][j]=0;
                     }
                 }
-                if(dp[i][j]==1 && len>maxLength){
-                    stIdx=i;
+                if(dp[i][j]==1 && maxLength<len){
+                    stidx=i;
                     maxLength=len;
                 }
             }
         }
-        return s.substr(stIdx,maxLength);
+        return s.substr(stidx,maxLength);
     }
 };
