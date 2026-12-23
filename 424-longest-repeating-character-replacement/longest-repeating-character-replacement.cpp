@@ -1,23 +1,23 @@
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        unordered_map<char,int>mp;
-        int n=s.size();
+        unordered_map<char,int>freq;
         int i=0;
         int j=0;
-        int maxLength=0;
+        int length=s.size();
         int maxFreq=0;
-        while(j<n){
+        int maxLen=0;
+        while(j<length){
             char ch=s[j];
-            mp[ch]++;
-            maxFreq=max(maxFreq,mp[ch]);
-            while(j-i+1-maxFreq>k){
-                mp[s[i]]--;
+            freq[ch]++;
+            maxFreq=max(maxFreq,freq[ch]);
+            while((j-i+1)-maxFreq>k){
+                freq[s[i]]--;
                 i++;
             }
-            maxLength=max(maxLength,j-i+1);
+            maxLen=max(maxLen,j-i+1);
             j++;
         }
-        return maxLength;
+        return maxLen;
     }
 };
