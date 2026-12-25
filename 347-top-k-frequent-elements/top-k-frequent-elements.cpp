@@ -2,23 +2,28 @@ class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
         unordered_map<int,int>mp;
-        for(int num:nums){
-            mp[num]++;
+        unordered_set<int>s;
+        for(int val:nums){
+            mp[val]++;
+            s.insert(val);
         }
         priority_queue<int>pq;
-        for(auto &it:mp){
-            pq.push(it.second);
+        for(auto val:s){
+            int freq=mp[val];
+            pq.push(freq);
+        }
+        unordered_set<int>st;
+        int count=0;
+        while(count<k){
+            st.insert(pq.top());
+            pq.pop();
+            count++;
         }
         vector<int>ans;
-        for(int i=0;i<k;i++){
-            int freq=pq.top();
-            for(auto &it:mp){
-                if(it.second==freq){
-                    ans.push_back(it.first);
-                    mp[it.first]=0;
-                }
+        for(auto num:s){
+            if(st.count(mp[num])){
+                ans.push_back(num);
             }
-            pq.pop();
         }
         return ans;
     }
