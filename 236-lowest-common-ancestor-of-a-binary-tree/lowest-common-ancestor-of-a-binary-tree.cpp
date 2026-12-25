@@ -11,19 +11,21 @@ class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
         if(root==NULL){
-            return NULL;
+            return root;
         }
         if(root==p || root==q){
             return root;
         }
-        TreeNode*leftNode=lowestCommonAncestor(root->left,p,q);
-        TreeNode*rightNode=lowestCommonAncestor(root->right,p,q);
-        if(leftNode!=NULL && rightNode!=NULL){
+        TreeNode*leftN=lowestCommonAncestor(root->left,p,q);
+        TreeNode*rightN=lowestCommonAncestor(root->right,p,q);
+        if(leftN!=NULL && rightN!=NULL){
             return root;
         }
-        else if(rightNode==NULL){
-            return leftNode;
+        else if(rightN==NULL){
+            return leftN;
         }
-        return rightNode;
+        else{
+            return rightN;
+        }
     }
 };
