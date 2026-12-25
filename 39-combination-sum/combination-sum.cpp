@@ -6,6 +6,7 @@ public:
         }
         if(target==0){
             ans.push_back(temp);
+            return;
         }
         for(int i=idx;i<n;i++){
             temp.push_back(candidates[i]);
