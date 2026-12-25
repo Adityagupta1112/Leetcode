@@ -14,32 +14,32 @@ public:
         if(head==NULL || head->next==NULL){
             return;
         }
-        vector<ListNode*>add;
+        vector<ListNode*>nodes;
         ListNode*temp=head;
         while(temp!=NULL){
-            add.push_back(temp);
+            nodes.push_back(temp);
             temp=temp->next;
         }
-        int n=add.size();
         ListNode*newHead=NULL;
         ListNode*newTail=NULL;
-        for(int i=0;i<n/2;i++){
-            if(newHead==NULL){
-                newHead=add[i];
-                newHead->next=add[n-1-i];
-                newTail=add[n-1-i];
+        int n=nodes.size();
+        for(int i=0;i<(n+1)/2;i++){
+            ListNode*first=nodes[i];
+            ListNode*sec=nodes[n-i-1];
+            if(newTail==NULL){
+                newHead=newTail=first;
             }
             else{
-                newTail->next=add[i];
-                add[i]->next=add[n-1-i];
-                newTail=add[n-i-1];
+                newTail->next=first;
             }
-        }
-        if(n%2!=0){
-            newTail->next=add[n/2];
-            newTail=add[n/2];
+            newTail=first;
+            if(first==sec){
+                break;
+            }
+            newTail->next=sec;
+            newTail=sec;
         }
         newTail->next=NULL;
-        // head=newHead;
+        head=newHead;
     }
 };
