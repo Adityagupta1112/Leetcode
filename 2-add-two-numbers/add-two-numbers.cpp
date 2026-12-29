@@ -10,20 +10,6 @@
  */
 class Solution {
 public:
-    ListNode* reverse_List(ListNode*head){
-        if(head==NULL || head->next==NULL){
-            return head;
-        }
-        ListNode*curr=head;
-        ListNode*prev=NULL;
-        while(curr){
-            ListNode*next=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=next;
-        }
-        return prev;
-    }
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
         ListNode*temp1=l1;
         ListNode*temp2=l2;
