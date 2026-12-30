@@ -1,26 +1,25 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int n=height.size();
+        int ans=0;
         int i=0;
-        int j=n-1;
+        int j=height.size()-1;
         int left_max=0;
         int right_max=0;
-        int totalTrapWater=0;
         while(i<=j){
             if(left_max<right_max){
                 left_max=max(left_max,height[i]);
-                int curr=left_max-height[i];
-                totalTrapWater+=curr;
+                int water=left_max-height[i];
+                ans+=water;
                 i++;
             }
             else{
                 right_max=max(right_max,height[j]);
-                int curr=right_max-height[j];
-                totalTrapWater+=curr;
+                int water=right_max-height[j];
+                ans+=water;
                 j--;
             }
         }
-        return totalTrapWater;
+        return ans;
     }
 };
