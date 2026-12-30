@@ -1,6 +1,6 @@
 class Solution {
 public:
-    void solve(int idx,int n,vector<int>nums,vector<vector<int>>&ans){
+    void solve(int idx,int n,vector<int>&nums,vector<vector<int>>&ans){
         if(idx==n){
             ans.push_back(nums);
         }
