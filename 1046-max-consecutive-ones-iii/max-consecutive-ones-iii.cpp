@@ -5,12 +5,9 @@ public:
         queue<int>q;
         int ans=0;
         for(int num:nums){
+            q.push(num);
             if(num==0){
-                q.push(num);
                 k--;
-            }
-            else{
-                q.push(num);
             }
             while(!q.empty() && k<0){
                 if(q.front()==0){
