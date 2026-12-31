@@ -7,12 +7,13 @@ public:
             int v=edge[1];
             mp[u].push_back(v);
             mp[v].push_back(u);
-        }
-        int n=edges.size()+1;
-        for(int i=1;i<=n;i++){
-            if(mp[i].size()>1){
-                return i;
+            if(mp[u].size()>1){
+                return u;
             }
+            if(mp[v].size()>1){
+                return v;
+            }
+            
         }
         return -1;
     }
