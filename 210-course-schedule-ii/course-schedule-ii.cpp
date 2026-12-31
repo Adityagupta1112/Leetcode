@@ -36,16 +36,8 @@ public:
                     return {};
                 }
             }
-            bool flag=true;
-            for(int i=0;i<numCourses;i++){
-                if(!visited[i]){
-                    flag=false;
-                }
-            }
-            if(flag){
-                return ans;
-            }
+            
         }
-        return {};
+        return ans;
     }
 };
