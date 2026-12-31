@@ -4,7 +4,7 @@ public:
         int n=nums.size();
         queue<int>q;
         int ans=0;
-        for(int num:nums){
+        for(int &num:nums){
             q.push(num);
             if(num==0){
                 k--;
