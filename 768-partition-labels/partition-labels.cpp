@@ -2,7 +2,7 @@ class Solution {
 public:
     vector<int> partitionLabels(string s) {
        unordered_map<char,int>freq;
-       for(char ch:s){
+       for(char & ch:s){
         freq[ch]++;
        }
        int n=s.size();
