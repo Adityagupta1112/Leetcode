@@ -11,11 +11,6 @@ public:
                 en=points[i][1];
                 count++;
             }
-            if(en>points[i][1]){
-                en=points[i][1];
-                count=1;
-            }
-
         }
         return count;
     }
